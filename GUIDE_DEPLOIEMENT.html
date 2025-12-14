@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déployer Grain d'Avenir en ligne</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #FDF9F3 0%, #F5E6D3 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #5D4E37;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .logo { font-size: 64px; margin-bottom: 16px; }
+    h1 { font-size: 36px; margin-bottom: 8px; }
+    .subtitle { color: #7A6B5A; font-size: 18px; }
+    
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(93, 78, 55, 0.1);
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #D4A574 0%, #5D4E37 100%);
+      color: white;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      margin-right: 16px;
+    }
+    
+    .step-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .step-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+    
+    .step-content {
+      padding-left: 56px;
+    }
+    
+    .step-content p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #5D4E37 0%, #4A3F2E 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      margin: 8px 8px 8px 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(93, 78, 55, 0.3);
+    }
+    .btn-secondary {
+      background: #FAF8F5;
+      color: #5D4E37;
+      border: 2px solid #E8E2D9;
+    }
+    
+    .warning {
+      background: #FEF3E2;
+      border-left: 4px solid #D4A574;
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    
+    .success {
+      background: #E8F2E4;
+      border-left: 4px solid #7A9B6D;
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    
+    .code-block {
+      background: #2D2D2D;
+      color: #E8E8E8;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    
+    .screenshot {
+      background: #FAF8F5;
+      border: 2px dashed #E8E2D9;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      margin: 16px 0;
+      color: #A69B8C;
+    }
+    
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+    .checklist li {
+      padding: 12px 0;
+      padding-left: 36px;
+      position: relative;
+      border-bottom: 1px solid #F5E6D3;
+    }
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      font-size: 20px;
+      color: #D4A574;
+    }
+    
+    .faq {
+      margin-top: 16px;
+    }
+    .faq-item {
+      margin-bottom: 16px;
+    }
+    .faq-q {
+      font-weight: 600;
+      color: #5D4E37;
+      margin-bottom: 8px;
+    }
+    .faq-a {
+      color: #7A6B5A;
+      padding-left: 16px;
+      border-left: 3px solid #F5E6D3;
+    }
+    
+    .time-badge {
+      display: inline-block;
+      background: #E8F2E4;
+      color: #5C8A50;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🌾</div>
+      <h1>Déployer Grain d'Avenir</h1>
+      <p class="subtitle">Mets ton application en ligne en 10 minutes</p>
+    </div>
+
+    <!-- Intro -->
+    <div class="card">
+      <h2 style="margin-bottom: 16px;">🎯 Ce que tu vas obtenir</h2>
+      <ul style="padding-left: 20px; line-height: 2;">
+        <li>✅ Une <strong>URL publique</strong> (ex: grain-avenir.vercel.app)</li>
+        <li>✅ Accessible depuis <strong>n'importe quel appareil</strong></li>
+        <li>✅ <strong>HTTPS sécurisé</strong> automatiquement</li>
+        <li>✅ <strong>100% gratuit</strong></li>
+        <li>✅ Mise à jour facile</li>
+      </ul>
+      
+      <div class="warning">
+        <strong>💡 Bon à savoir :</strong> Les données sont stockées dans le navigateur de chaque utilisateur. 
+        Pour partager des recettes, utilise l'export/import JSON dans les Paramètres de l'app.
+      </div>
+    </div>
+
+    <!-- Étape 1 -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        <span class="step-title">Créer un compte GitHub</span>
+        <span class="time-badge">⏱ 2 min</span>
+      </div>
+      <div class="step-content">
+        <p>GitHub est un service gratuit pour stocker ton code. Vercel l'utilisera pour déployer ton app.</p>
+        
+        <a href="https://github.com/signup" target="_blank" class="btn">Créer un compte GitHub →</a>
+        
+        <p style="margin-top: 16px; color: #A69B8C; font-size: 14px;">
+          Si tu as déjà un compte, passe à l'étape suivante.
+        </p>
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        <span class="step-title">Créer un repository GitHub</span>
+        <span class="time-badge">⏱ 2 min</span>
+      </div>
+      <div class="step-content">
+        <p>Un "repository" est comme un dossier pour ton projet.</p>
+        
+        <ol style="padding-left: 20px; line-height: 2;">
+          <li>Connecte-toi à GitHub</li>
+          <li>Clique sur <strong>"+"</strong> en haut à droite → <strong>"New repository"</strong></li>
+          <li>Nom du repository : <code style="background: #FAF8F5; padding: 2px 8px; border-radius: 4px;">grain-avenir</code></li>
+          <li>Laisse <strong>"Public"</strong> coché</li>
+          <li>Clique <strong>"Create repository"</strong></li>
+        </ol>
+        
+        <a href="https://github.com/new" target="_blank" class="btn">Créer le repository →</a>
+      </div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        <span class="step-title">Uploader les fichiers</span>
+        <span class="time-badge">⏱ 3 min</span>
+      </div>
+      <div class="step-content">
+        <ol style="padding-left: 20px; line-height: 2;">
+          <li><strong>Extrais</strong> le fichier <code>grain-avenir-deploy.zip</code> sur ton ordinateur</li>
+          <li>Sur GitHub, dans ton repository, clique <strong>"uploading an existing file"</strong></li>
+          <li><strong>Glisse tous les fichiers</strong> du dossier extrait</li>
+          <li>Clique <strong>"Commit changes"</strong></li>
+        </ol>
+        
+        <div class="warning">
+          <strong>⚠️ Important :</strong> Upload TOUS les fichiers et dossiers (src, public, package.json, etc.)
+        </div>
+      </div>
+    </div>
+
+    <!-- Étape 4 -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-number">4</span>
+        <span class="step-title">Déployer sur Vercel</span>
+        <span class="time-badge">⏱ 3 min</span>
+      </div>
+      <div class="step-content">
+        <ol style="padding-left: 20px; line-height: 2;">
+          <li>Va sur <strong>vercel.com</strong></li>
+          <li>Clique <strong>"Sign Up"</strong> → <strong>"Continue with GitHub"</strong></li>
+          <li>Autorise Vercel à accéder à GitHub</li>
+          <li>Clique <strong>"Add New..."</strong> → <strong>"Project"</strong></li>
+          <li>Sélectionne ton repository <strong>"grain-avenir"</strong></li>
+          <li>Clique <strong>"Deploy"</strong></li>
+          <li>Attends 1-2 minutes... ☕</li>
+        </ol>
+        
+        <a href="https://vercel.com/signup" target="_blank" class="btn">Aller sur Vercel →</a>
+        
+        <div class="success">
+          <strong>🎉 C'est fait !</strong> Tu recevras une URL comme <code>https://grain-avenir-xxx.vercel.app</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card">
+      <h2 style="margin-bottom: 20px;">❓ Questions fréquentes</h2>
+      
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q">Comment partager mes recettes avec quelqu'un ?</div>
+          <div class="faq-a">
+            Dans l'app, va dans <strong>Paramètres</strong> → <strong>Exporter</strong>. 
+            Envoie le fichier .json à l'autre personne qui pourra l'importer.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-q">Les données sont-elles partagées entre utilisateurs ?</div>
+          <div class="faq-a">
+            Non, chaque utilisateur a ses propres données dans son navigateur.
+            C'est plus simple et ça protège ta vie privée !
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-q">Comment mettre à jour l'application ?</div>
+          <div class="faq-a">
+            Modifie les fichiers, puis sur GitHub clique "Add file" → "Upload files".
+            Vercel redéploie automatiquement !
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-q">Puis-je utiliser mon propre nom de domaine ?</div>
+          <div class="faq-a">
+            Oui ! Dans Vercel, va dans les paramètres du projet → Domains → Ajoute ton domaine.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-q">C'est vraiment gratuit ?</div>
+          <div class="faq-a">
+            Oui ! GitHub et Vercel offrent des plans gratuits largement suffisants pour ce projet.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="card">
+      <h2 style="margin-bottom: 20px;">✅ Checklist</h2>
+      <ul class="checklist">
+        <li>Compte GitHub créé</li>
+        <li>Repository "grain-avenir" créé</li>
+        <li>Fichiers uploadés sur GitHub</li>
+        <li>Compte Vercel créé</li>
+        <li>Projet déployé</li>
+        <li>URL de l'app obtenue 🎉</li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 40px; color: #A69B8C;">
+      <p>🌾 Grain d'Avenir - Sans gluten • Sans lactose</p>
+      <p style="margin-top: 8px; font-size: 14px;">Bonne cuisine !</p>
+    </div>
+  </div>
+</body>
+</html>
